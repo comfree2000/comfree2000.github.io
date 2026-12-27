@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <title>문순영 프로필</title>
-<meta name="claude:search" content="SI 분야 24년 경력 C# 개발자 문순영의 프로필 사이트. 밤 건물 그림의 창문을 누르면 그 해에 한 일이 나오고, 주요 프로젝트를 분야별로 골라 보고 전체 경력과 기술을 볼 수 있다. 보라색 바탕에 노란 창문. 개인 홈페이지, 이력서, 포트폴리오.">
-<meta name="description" content="SI 24년, C# 개발자 문순영의 프로필">
+<meta name="claude:search" content="SI 분야 24년 경력 C# 개발자 문순영의 프로필 사이트. 개발은 물론 PM, PL, 컨설팅도 가능하다고 소개한다. 밤 건물 그림의 창문을 누르면 그 해에 한 일이 나오고, 주요 프로젝트를 분야별로 골라 보고 전체 경력과 기술을 볼 수 있다. 보라색 바탕에 노란 창문. 개인 홈페이지, 이력서, 포트폴리오.">
+<meta name="description" content="24년차 C# 개발자 문순영. MES·ERP 개발부터 PM, PL, 컨설팅까지 가능합니다.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;600;700&display=swap">
   <script type="module" crossorigin>(function polyfill() {
@@ -6860,11 +6860,16 @@ const _hoisted_8 = {
   "aria-hidden": "true"
 };
 const first = 2e3, last = 2026;
+const strengths = [
+  { title: "개발", text: "24년간 쌓은 C#과 Oracle 실력으로 분석, 설계부터 개발, 운영까지 직접 해냅니다." },
+  { title: "PM · PL", text: "PM, PL, 팀장 경험을 바탕으로 일정과 팀을 이끌고, 기술 문제도 함께 풉니다." },
+  { title: "컨설팅", text: "현장의 업무 흐름을 분석해 시스템 구축 방향과 개선안을 제안합니다." }
+];
 const _sfc_main$4 = {
   __name: "YearTower",
   setup(__props) {
     const years = Array.from({ length: last - first + 1 }, (_, i) => last - i);
-    const picked = /* @__PURE__ */ ref(2025);
+    const picked = /* @__PURE__ */ ref(null);
     const covers = (x, y) => parseInt(x.from) <= y && y <= parseInt(x.to);
     const work = computed(() => [
       ...jobs.filter((j) => covers(j, picked.value)).map((j) => ({ ...j, who: j.company })),
@@ -6875,11 +6880,11 @@ const _sfc_main$4 = {
         createBaseVNode("div", _hoisted_1$4, [
           createBaseVNode("div", _hoisted_2$4, [
             _cache[0] || (_cache[0] = createBaseVNode("h1", null, "문순영", -1)),
-            _cache[1] || (_cache[1] = createBaseVNode("p", { class: "job" }, "SI 24년, C# 개발자", -1)),
-            _cache[2] || (_cache[2] = createBaseVNode("p", { class: "intro" }, "조선, 자동차, 전자 공장의 MES와 ERP를 만들고 운영해 왔습니다.", -1)),
+            _cache[1] || (_cache[1] = createBaseVNode("p", { class: "job" }, "24년차 C# 개발자, PM·PL과 컨설팅까지", -1)),
+            _cache[2] || (_cache[2] = createBaseVNode("p", { class: "intro" }, "현장 업무를 이해하고, 실제로 쓰이는 시스템을 만듭니다. 조선, 자동차, 전자 공장의 MES와 ERP가 전문입니다.", -1)),
             createBaseVNode("div", _hoisted_3$3, [
-              createBaseVNode("h2", null, toDisplayString(picked.value) + "년", 1),
-              createBaseVNode("ul", null, [
+              createBaseVNode("h2", null, toDisplayString(picked.value ? picked.value + "년" : "맡을 수 있는 일"), 1),
+              picked.value ? (openBlock(), createElementBlock("ul", { key: 0 }, [
                 (openBlock(true), createElementBlock(Fragment, null, renderList(work.value, (w) => {
                   return openBlock(), createElementBlock("li", {
                     key: w.from + w.who
@@ -6888,7 +6893,20 @@ const _sfc_main$4 = {
                     createBaseVNode("span", null, toDisplayString(w.who) + ", " + toDisplayString(w.from) + "~" + toDisplayString(w.to), 1)
                   ]);
                 }), 128))
-              ])
+              ])) : (openBlock(), createElementBlock("ul", { key: 1, class: "can" }, [
+                (openBlock(), createElementBlock(Fragment, null, renderList(strengths, (c) => {
+                  return openBlock(), createElementBlock("li", { key: c.title }, [
+                    createBaseVNode("b", null, toDisplayString(c.title), 1),
+                    createBaseVNode("span", null, toDisplayString(c.text), 1)
+                  ]);
+                }), 64))
+              ])),
+              picked.value ? (openBlock(), createElementBlock("button", {
+                key: 2,
+                type: "button",
+                class: "back",
+                onClick: ($event) => picked.value = null
+              }, "맡을 수 있는 일 보기")) : createCommentVNode("", true)
             ])
           ]),
           createBaseVNode("div", _hoisted_4$3, [
@@ -6901,7 +6919,7 @@ const _sfc_main$4 = {
                     key: y,
                     type: "button",
                     "aria-pressed": y === picked.value,
-                    onClick: ($event) => picked.value = y
+                    onClick: ($event) => picked.value = picked.value === y ? null : y
                   }, [
                     createBaseVNode("span", null, toDisplayString(y), 1),
                     y === picked.value ? (openBlock(), createElementBlock("svg", _hoisted_8, [..._cache[3] || (_cache[3] = [
@@ -7075,7 +7093,7 @@ const _sfc_main$1 = {
       return openBlock(), createElementBlock("footer", _hoisted_1$1, [
         createBaseVNode("div", _hoisted_2$1, [
           _cache[0] || (_cache[0] = createBaseVNode("h2", null, "함께 일하고 싶은 동료, 문순영입니다", -1)),
-          _cache[1] || (_cache[1] = createBaseVNode("p", null, "정규직과 프리랜서 모두 가능하며, 희망 근무지는 전국, 베트남, 미국입니다.", -1)),
+          _cache[1] || (_cache[1] = createBaseVNode("p", null, "개발은 물론 PM, PL, 컨설팅 역할도 가능합니다. 정규직과 프리랜서 모두 가능하며, 희망 근무지는 전국, 베트남, 미국입니다.", -1)),
           createBaseVNode("div", _hoisted_3, [
             createBaseVNode("a", {
               href: "mailto:" + unref(email)
@@ -7109,7 +7127,7 @@ const _sfc_main = {
           createBaseVNode("section", _hoisted_1, [
             createBaseVNode("div", _hoisted_2, [
               _cache[1] || (_cache[1] = createBaseVNode("h2", null, "C#과 Oracle로 공장 시스템을 만듭니다", -1)),
-              _cache[2] || (_cache[2] = createBaseVNode("p", { class: "lead" }, "분석, 설계, 개발, 운영까지 전 과정을 맡아 왔고 PM, PL, 파트장으로 팀을 이끈 경험이 있습니다.", -1)),
+              _cache[2] || (_cache[2] = createBaseVNode("p", { class: "lead" }, "분석, 설계, 개발, 운영까지 전 과정을 맡아 왔고 PM, PL, 파트장으로 팀을 이끈 경험이 있습니다. 업무 분석과 시스템 컨설팅도 가능합니다.", -1)),
               createBaseVNode("dl", null, [
                 (openBlock(true), createElementBlock(Fragment, null, renderList(unref(skills), (s) => {
                   return openBlock(), createElementBlock("div", {
@@ -7150,6 +7168,9 @@ h1[data-v-35189084]{font-size:clamp(46px,8vw,78px);line-height:1.05}
 ul[data-v-35189084]{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:12px}
 li b[data-v-35189084]{display:block;font-weight:600;line-height:1.4}
 li span[data-v-35189084]{color:#d9c0ee;font-size:15px}
+.can b[data-v-35189084]{font-size:20px}
+.can span[data-v-35189084]{display:block;font-size:16px;line-height:1.5;color:#ecdcfa;max-width:27em}
+.back[data-v-35189084]{margin-top:12px;padding:0;color:#fff;text-decoration:underline;text-underline-offset:5px}
 .scene[data-v-35189084]{position:relative;display:flex;justify-content:center;align-items:flex-end;padding-top:56px;border-bottom:8px solid #260a3f}
 .sky[data-v-35189084]{position:absolute;inset:0;width:100%;height:100%}
 .tower[data-v-35189084]{position:relative;width:min(290px,76%);background:linear-gradient(90deg,#a066d6 84%,#7b3fb2 84%);border-top:12px solid #c592f0;padding:10px 0 0}
@@ -7163,7 +7184,7 @@ button[aria-pressed=true] span[data-v-35189084]{background:#fff;color:transparen
 button svg[data-v-35189084]{position:absolute;left:50%;bottom:9px;height:25px;transform:translateX(-50%);fill:#3c1460}
 button[data-v-35189084]:focus-visible{outline:3px solid #fff;outline-offset:-2px}
 .door[data-v-35189084]{display:block;width:72px;height:50px;margin:14px 0 0 calc(42% - 36px);background:linear-gradient(90deg,transparent 47%,#2a0c45 47% 53%,transparent 53%),var(--lamp);border:6px solid #2a0c45;border-bottom:0}
-@media(max-width:640px){.grid[data-v-35189084]{grid-template-columns:minmax(0,1fr)}.who[data-v-35189084]{display:contents}h1[data-v-35189084]{margin-top:32px}.panel[data-v-35189084]{position:sticky;top:0;z-index:1;background:var(--night);margin-top:14px;padding-top:12px;min-height:300px}.scene[data-v-35189084]{margin-inline:calc(-1*max(5vw,20px))}}
+@media(max-width:640px){.grid[data-v-35189084]{grid-template-columns:minmax(0,1fr)}.who[data-v-35189084]{display:contents}h1[data-v-35189084]{margin-top:32px}.panel[data-v-35189084]{position:sticky;top:0;z-index:1;background:var(--night);margin-top:14px;padding-top:12px;min-height:300px}.panel[data-v-35189084]:has(.can){position:static}.scene[data-v-35189084]{margin-inline:calc(-1*max(5vw,20px))}}
 
 .pick[data-v-f136c98d]{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 8px}
 button[data-v-f136c98d]{font-family:inherit;font-weight:600;font-size:16px;line-height:1;min-height:44px;padding:0 16px;border:2px solid var(--key);background:none;color:var(--key);cursor:pointer}
