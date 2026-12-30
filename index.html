@@ -6882,6 +6882,7 @@ const _sfc_main$4 = {
             _cache[0] || (_cache[0] = createBaseVNode("h1", null, "문순영", -1)),
             _cache[1] || (_cache[1] = createBaseVNode("p", { class: "job" }, "24년차 C# 개발자, PM·PL과 컨설팅까지", -1)),
             _cache[2] || (_cache[2] = createBaseVNode("p", { class: "intro" }, "현장 업무를 이해하고, 실제로 쓰이는 시스템을 만듭니다. 조선, 자동차, 전자 공장의 MES와 ERP가 전문입니다.", -1)),
+            createBaseVNode("a", { class: "demo", href: "yard/" }, "3D 데모 보기"),
             createBaseVNode("div", _hoisted_3$3, [
               createBaseVNode("h2", null, toDisplayString(picked.value ? picked.value + "년" : "맡을 수 있는 일"), 1),
               picked.value ? (openBlock(), createElementBlock("ul", { key: 0 }, [
@@ -7229,6 +7230,9 @@ html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-x:clip}
 h1,h2,p{margin:0}
 h2{font-size:clamp(28px,4.4vw,44px);line-height:1.2}
+.demo{display:inline-block;justify-self:start;align-self:start;width:fit-content;margin-top:22px;padding:11px 22px;background:var(--lamp);color:#260f3b;font-weight:700;font-size:18px;text-decoration:none}
+.demo:hover{background:#ffe08a}
+.demo:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .in{max-width:1240px;margin:auto;padding-inline:max(5vw,20px)}
 section{padding-block:clamp(44px,7vw,84px)}
 .lamp{background:var(--lamp);color:#260f3b}
